@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: store
+  datasource:
+    url: jdbc:postgresql://localhost:5432/store?currentSchema=store
+    username: postgres
+    password: ${DB_PASSWORD}
+  jpa:
+    show-sql: true
+#    hibernate:
+#      ddl-auto: create
+  flyway:
+    default-schema: store # This instructs Flyway that if the 'store' schema doesn't exist yet, it should automatically run `CREATE SCHEMA IF NOT EXISTS store;` before running the migrations
+
+server:
+  port: 9090
+
+app:
+  page-size: 10
+

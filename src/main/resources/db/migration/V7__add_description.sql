@@ -1,0 +1,15 @@
+ALTER TABLE products
+    ADD description VARCHAR(255);
+
+ALTER TABLE products
+    ADD CONSTRAINT FK_PRODUCTS_ON_CATEGORY FOREIGN KEY (category_id) REFERENCES categories (id);
+
+ALTER TABLE products
+    ALTER COLUMN category_id DROP NOT NULL;
+
+ALTER TABLE products
+    ALTER COLUMN name DROP NOT NULL;
+
+ALTER TABLE products
+    ALTER COLUMN price DROP NOT NULL;
+
